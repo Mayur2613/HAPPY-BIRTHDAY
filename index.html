@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Kavita ❤️</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 60px;
+      margin-top: 50px;
+      animation: glow 2s infinite alternate;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin: 20px 0;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff4da6; }
+      to { text-shadow: 0 0 40px #ff0066, 0 0 80px #ff4da6; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 30px;
+      background: #ff4da6;
+      color: white;
+      border-radius: 30px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff0066;
+      transform: scale(1.1);
+    }
+
+    .message {
+      display: none;
+      font-size: 22px;
+      margin-top: 30px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      min-height: 100px;
+      animation: fadeIn 2s ease-in-out;
+      white-space: pre-line;
+    }
+
+    .photos {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .photos img {
+      width: 220px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .photos img:hover {
+      transform: scale(1.2) rotate(3deg);
+    }
+
+    /* Video styling */
+    .video-container {
+      margin-top: 50px;
+    }
+
+    .video-container video {
+      width: 90%;
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎂 Happy Birthday Kavita ❤️</h1>
+  <h2>Wishing you a day full of love, laughter & surprises 🌸</h2>
+
+  <div class="btn" id="showMessage">Click for Surprise 🎁</div>
+  <div class="message" id="hiddenMessage"></div>
+
+  <!-- Photos -->
+  <div class="photos">
+    <img src="images/1a48f81c-24f3-4cad-940f-1fef63d6d55c.jpg" alt="Us 1">
+    <img src="images/56dd27e1-bc7a-4713-95a8-1c2b5acd091f.jpg" alt="Us 2">
+    <img src="images/fcbacbb0-43e7-4d0d-8bdd-19633ef99380.jpg" alt="Us 3">
+    <img src="images/20f06b71-f3c1-4e28-a1c2-33bc1db4d302.jpg" alt="Us 4">
+  </div>
+
+  <!-- Video Section -->
+  <div class="video-container">
+    <h2>🎥 Special Moments with You 💕</h2>
+    <video id="birthdayVideo" controls autoplay muted></video>
+  </div>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="images/TumTakSong.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Balloons -->
+ 
+  <script>
+    $(document).ready(function(){
+      const messageText = "💖“I may not be perfect, but with you, I feel complete. Wishing you endless joy today and always.” ❤️";
+      let index = 0;
+      let isShown = false;
+
+      $("#showMessage").click(function(){
+        if(!isShown){
+          $("#hiddenMessage").html("").fadeIn(1000);
+          index = 0;
+          let typing = setInterval(function(){
+            if(index < messageText.length){
+              $("#hiddenMessage").append(messageText[index]);
+              index++;
+            } else {
+              clearInterval(typing);
+              launchConfetti();
+            }
+          }, 50);
+          $(this).text("Hide Surprise ❌");
+          isShown = true;
+        } else {
+          $("#hiddenMessage").fadeOut(800, function(){
+            $(this).html("");
+          });
+          $("#showMessage").text("Click for Surprise 🎁");
+          isShown = false;
+        }
+      });
+
+      // 🎥 Play multiple videos in sequence
+      const videoFiles = [
+        "images/VID_20250825193216.mp4",
+        "images/VID_20250825193551.mp4"
+      ];
+      let currentVideo = 0;
+      const videoPlayer = document.getElementById("birthdayVideo");
+      videoPlayer.src = videoFiles[currentVideo];
+      videoPlayer.play();
+
+      videoPlayer.addEventListener("ended", function() {
+        currentVideo++;
+        if (currentVideo >= videoFiles.length) {
+          currentVideo = 0; // loop back to first
+        }
+        videoPlayer.src = videoFiles[currentVideo];
+        videoPlayer.play();
+      });
+
+      // 🎉 Confetti effect
+      function launchConfetti(){
+        for(let i=0;i<50;i++){
+          let conf = $("<div class='confetti'></div>");
+          conf.css({
+            left: Math.random()*window.innerWidth+"px",
+            top: "-10px",
+            background: "hsl(" + Math.random()*360 + ",100%,50%)",
+            animationDuration: (Math.random()*3+2)+"s"
+          });
+          $("body").append(conf);
+          setTimeout(()=>conf.remove(),4000);
+        }
+      }
+      
+    });
+  </script>
+</body>
+</html>
